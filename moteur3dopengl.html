@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <title>Moteur_3D_OpenGL</title>
 
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/menu.css">
@@ -58,7 +58,7 @@
                         permet de modifier la luminosité du rendu obtenu.</p>
 
                     <h3>Textures</h3>
-                    <p> Il est possbile d'afficher une seule composante (diffuse, normal, etc ...) à l'aide du menu pour
+                    <p> Il est possible d'afficher une seule composante (diffuse, normal, etc ...) à l'aide du menu pour
                         les lab_work 6 et 7.</p>
                     <video controls class="img" src="img/menu.mp4"></video>
 
@@ -66,12 +66,12 @@
                     <video controls class="img" src="img/ssao.mp4"></video>
 
                     <h3>Principe</h3>
-                    <p>Simuler les ombres de contact et l'atténuation de la lumière indirecte dans les espaces refermé
+                    <p>Simuler les ombres de contact et l'atténuation de la lumière indirecte dans les espaces refermés
                         comme les coins du décor.</p>
 
                     <h3>Fonctionnement</h3>
-                    <p>La méthode permettant de calculer l'occlusion ambiante consiste, a généré un certain nombre de
-                        point (ici 64) dans une demi-sphère pour vérifier si le point central de la sphère est entouré
+                    <p>La méthode permettant de calculer l'occlusion ambiante consiste à générer un certain nombre de
+                        points (ici 64) dans une demi-sphère pour vérifier si le point central de la sphère est entouré
                         d'un ou plusieurs obstacles et ainsi ajouter une ombre correspondant à l'occlusion ainsi
                         trouvée.
                         Pour améliorer le résultat, un effet de flou est ajouté en plus d'une rotation aléatoire du
@@ -80,31 +80,31 @@
                     <h2>Matériaux, textures et géométrie :</h2>
 
                     <h3>Textures multiples</h3>
-                    <p>Prise en charge des textures diffuses, ambiantes, spéculaires, de brillances et de normales.</p>
+                    <p>Prise en charge des textures diffuses, ambiantes, spéculaires, de brillance et de normales.</p>
 
                     <h3><i>Normal Mapping</i></h3>
                     <p>Utilisation des normales pour perturber le relief et ainsi rajouter du détail quand la lumière
                         est appliquée aux textures.</p>
 
                     <h3>Test d'opacité</h3>
-                    <p>Si la valeur alpha est inférieur a 0.5, le fragment est ignoré (utilisé pour les feuillages et
-                        certains éléments de la scéne <i>sponza</i>).</p>
+                    <p>Si la valeur alpha est inférieure à 0.5, le fragment est ignoré (utilisé pour les feuillages et
+                        certains éléments de la scène <i>Sponza</i>).</p>
 
-                    <h3>Importation de scénes lourdes</h3>
-                    <p>Pour limiter l'utilisation de mémoire VRAM, au chargement de chaques textures, une vérification
-                        est appliqué pour éviter de charger plusieurs fois la même texture.</p>
+                    <h3>Importation de scènes lourdes</h3>
+                    <p>Pour limiter l'utilisation de mémoire VRAM, au chargement de chaque texture, une vérification
+                        est appliquée pour éviter de charger plusieurs fois la même texture.</p>
 
                     <h2>Interface et interactions :</h2>
 
                     <h3>Déplacements</h3>
-                    <p>Il est possible de se déplacer à l'aide des touches ZQSD, le déplacement est fluide grâce a
-                        l'utilisation d'un système de booléen. Il est possible de changer l'orientation de la caméra à
+                    <p>Il est possible de se déplacer à l'aide des touches ZQSD, le déplacement est fluide grâce à
+                        l'utilisation d'un système de booléens. Il est possible de changer l'orientation de la caméra à
                         la souris.</p>
 
                     <h3>Menu</h3>
                     <p>Un menu ImGui permet d'ajuster en temps réel les paramètres de la scène pendant le rendu, il
-                        permet par exemple de régler la correction gamma ou les différents paramétres relatifs au SSAO.
-                        Chaque lab_work posséde un menu différent en fonction du rendu effectué.</p>
+                        permet par exemple de régler la correction gamma ou les différents paramètres relatifs au SSAO.
+                        Chaque lab_work possède un menu différent en fonction du rendu effectué.</p>
                 </div>
             </div>
         </div>

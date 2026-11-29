@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-import { Haircut } from './hair/haircut.js'
+import GUI from 'https://cdn.jsdelivr.net/npm/lil-gui@0.21/+esm';
+
+import { Head } from './head/head.js'
 
 const canvas = document.getElementById('canvas-container');
 
@@ -30,22 +32,20 @@ const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 5, 0);
 controls.update();
 
+/* -------------------------- UI -------------------------- */
+
+const gui = new GUI({ container: canvas });
+
+let obj = { x: 1 }
+gui.add(obj, 'x', -10, 10);
+
+
 /* -------------------------- test cheveux -------------------------- */
 
-/*
-const myHair = new Hair(new THREE.Vector3(0, 0, 0));
-
-for (let i = 0; i < 50; i++) {
-    myHair.addElement(0.1, 3, 4, 0);
-}
-
-const hair3DObject = myHair.makeHair();
-scene.add(hair3DObject);
-*/
-
-const h = new Haircut(10);
-
-h.addHaircut(scene);
+let head = new Head(0, 10);
+const headGroup = new THREE.Group();
+head.addToGroup(headGroup);
+scene.add(headGroup);
 
 window.addEventListener('resize', () => {
     camera.aspect = canvas.clientWidth / canvas.clientHeight;
@@ -53,6 +53,15 @@ window.addEventListener('resize', () => {
     renderer.setSize(canvas.clientWidth, canvas.clientHeight);
 });
 
+let lastX = headGroup.position.x;
+let coef = 0.02;
+
 function animate() {
+
+    if (headGroup.position.x != obj.x) {
+        headGroup.position.x = lastX + coef * (obj.x - lastX);
+        lastX = headGroup.position.x;
+    }
+
     renderer.render(scene, camera);
 }
