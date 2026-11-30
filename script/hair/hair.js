@@ -132,6 +132,32 @@ export class Hair {
         this.geometry.setFromPoints(this.points);
     }
 
+    updatePhysics(F, t, k, c) {
+        const alpha = 0.02;
+        let hairEnd = this.points[this.points.length - 1];
+
+        let vec = new THREE.Vector3();
+        let qi = new THREE.Vector3();
+        let qi2 = new THREE.Vector3();
+        let qi2_1 = new THREE.Vector3();
+
+        for (let i = 0; i < this.elements.length; i++) {
+            vec = hairEnd.clone().sub(this.points[i].clone());
+            vec = vec.cross(F.clone());
+
+            qi = new THREE.Vector3(vec.clone().dot(this.frames[i].t.clone()), vec.clone().dot(this.frames[i].u.clone()), vec.clone().dot(this.frames[i].v.clone()));
+            qi2 = this.elements[i].q.clone().sub(this.elements[i].q0.clone());
+            qi2 = qi2.clone().multiplyScalar(-k);
+            qi2_1 = this.elements[i].vitDef.clone().multiplyScalar(-c)
+            qi2_1 = qi2_1.clone().add(qi.clone().multiplyScalar(alpha));
+            qi2 = qi2.clone().add(qi2_1);
+
+            this.elements[i].vitDef = this.elements[i].vitDef.clone().add(qi2.clone().multiplyScalar(t));
+            this.elements[i].q = this.elements[i].q.clone().add(this.elements[i].vitDef.clone().multiplyScalar(t));
+            
+        }
+    }
+
     getMesh() {
         this.update();
 

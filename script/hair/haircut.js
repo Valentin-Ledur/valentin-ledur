@@ -32,4 +32,10 @@ export class Haircut {
         }
     }
 
+    update(F, t, k, c) {
+        for (let i = 0; i < this.hairNumber; i++) {
+            this.hairs[i].updatePhysics(F, t, k, c);
+            this.hairs[i].update();
+        }
+    }
 }

@@ -22,4 +22,8 @@ export class Head {
 
         scene.add(this.face);
     }
+
+    update(F, t, k, c) {
+        this.haircut.update(F, t, k, c);
+    }
 }

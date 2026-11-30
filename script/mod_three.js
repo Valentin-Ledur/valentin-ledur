@@ -53,15 +53,35 @@ window.addEventListener('resize', () => {
     renderer.setSize(canvas.clientWidth, canvas.clientHeight);
 });
 
+let k = 40;
+let c = 6;
+let gravity = 10;
+
 let lastX = headGroup.position.x;
+let lastV = 0;
+let V = 0;
+let A = 0;
 let coef = 0.02;
+let F = new THREE.Vector3();
+
+let deltaT = 0.016;
 
 function animate() {
 
-    if (headGroup.position.x != obj.x) {
-        headGroup.position.x = lastX + coef * (obj.x - lastX);
-        lastX = headGroup.position.x;
-    }
+    headGroup.position.x = lastX + coef * (obj.x - lastX);
+    V = (headGroup.position.x - lastX) / deltaT;
+    A = (V - lastV) / deltaT;
+    A = THREE.MathUtils.clamp(A, -10, 10);
+    F.x = -A;
+    F.y = gravity;
+
+    lastV = V;
+    lastX = headGroup.position.x;
+
+    head.update(F, deltaT, k, c);
+
+    if (Math.abs(F.x) > 0.1)
+        console.log(F.x);
 
     renderer.render(scene, camera);
 }
