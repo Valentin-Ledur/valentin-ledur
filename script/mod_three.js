@@ -1,12 +1,14 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import Stats from 'three/addons/libs/stats.module.js';
 
 import GUI from 'https://cdn.jsdelivr.net/npm/lil-gui@0.21/+esm';
 
 import { Head } from './head/head.js'
 
 const canvas = document.getElementById('canvas-container');
+const stats = new Stats();
+document.body.appendChild(stats.dom);
 
 const scene = new THREE.Scene();
 const fogColor = 0x111111;
@@ -26,7 +28,7 @@ const divisions = 50;
 const gridHelper = new THREE.GridHelper(size, divisions);
 scene.add(gridHelper);
 
-camera.position.set(0, 5, 15);
+camera.position.set(0, 10, 20);
 
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 5, 0);
@@ -36,13 +38,14 @@ controls.update();
 
 const gui = new GUI({ container: canvas });
 
-let obj = { x: 1 }
+let obj = { x: 1, cheveux: 1000}
 gui.add(obj, 'x', -10, 10);
+gui.add(obj, 'cheveux', 1, 1000);
 
 
 /* -------------------------- test cheveux -------------------------- */
 
-let head = new Head(0, 10);
+let head = new Head(0, obj.cheveux);
 const headGroup = new THREE.Group();
 head.addToGroup(headGroup);
 scene.add(headGroup);
@@ -68,6 +71,7 @@ let deltaT = 0.016;
 
 
 function animate() {
+    stats.begin();
     let x = new Date().getMilliseconds() < 500 ? 10 : -10;
 
 
@@ -81,4 +85,6 @@ function animate() {
     head.update(F, deltaT, k, c);
 
     renderer.render(scene, camera);
+
+    stats.end();
 }

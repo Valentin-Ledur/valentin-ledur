@@ -1,5 +1,32 @@
 import * as THREE from 'three';
 
+/* variables temporaires */
+
+/* updatePhysics */
+const alpha = 0.02;
+
+let vec = new THREE.Vector3();
+let qi = new THREE.Vector3();
+let qi2 = new THREE.Vector3();
+
+/* update */
+let omega = new THREE.Vector3();
+let omegaNormalized = new THREE.Vector3();
+let T = new THREE.Vector3();
+let U = new THREE.Vector3();
+let V = new THREE.Vector3();
+let omegaNorme = 0;
+let R = new THREE.Vector3();
+
+let cos = 0;
+let sin = 0;
+
+let tmp1 = new THREE.Vector3();
+let tmp2 = new THREE.Vector3();
+let newT = new THREE.Vector3();
+let newU = new THREE.Vector3();
+let newV = new THREE.Vector3();
+
 export class Hair {
     constructor(p0) {
         this.elements = [];
@@ -66,66 +93,71 @@ export class Hair {
                 u: currentF.u.clone(),
                 v: currentF.v.clone()
             });
+            omega.set(0, 0, 0);
 
-            let omega = new THREE.Vector3();
-
-            let T = currentF.t.clone().multiplyScalar(elmt.q.x);
-            let U = currentF.u.clone().multiplyScalar(elmt.q.y);
-            let V = currentF.v.clone().multiplyScalar(elmt.q.z);
+            T.copy(currentF.t);
+            T.multiplyScalar(elmt.q.x);
+            U.copy(currentF.u);
+            U.multiplyScalar(elmt.q.y);
+            V.copy(currentF.v);
+            V.multiplyScalar(elmt.q.z);
 
             omega.add(T).add(U).add(V);
 
-            let omegaNorme = omega.length();
-
-            let R;
+            omegaNorme = omega.length();
 
             if (omegaNorme < 0.00001) {
                 // R
-                R = currentP.clone().add(currentF.t.clone().multiplyScalar(elmt.l));
-                currentP = R;
+                R.copy(currentP);
+                R.addScaledVector(currentF.t, elmt.l);
 
             } else {
-                let omegaNormalized = omega.clone().normalize();
-
-                let dotProductT = currentF.t.dot(omegaNormalized);
-                let dotProductU = currentF.u.dot(omegaNormalized);
-                let dotProductV = currentF.v.dot(omegaNormalized);
+                omegaNormalized.copy(omega).divideScalar(omegaNorme);
+                cos = Math.cos(omegaNorme * elmt.l);
+                sin = Math.sin(omegaNorme * elmt.l)
 
                 // T
-                let part1T = omegaNormalized.clone().multiplyScalar(dotProductT);
-                let part2T = currentF.t.clone().sub(part1T).multiplyScalar(Math.cos(omegaNorme * elmt.l));
-                let part3T = omegaNormalized.clone().cross(currentF.t).multiplyScalar(Math.sin(omegaNorme * elmt.l));
 
-                let newT = part1T.clone().add(part2T).add(part3T);
+                tmp1.copy(omegaNormalized).multiplyScalar(currentF.t.dot(omegaNormalized));
+                tmp2.subVectors(currentF.t, tmp1).multiplyScalar(cos);
+                newT.addVectors(tmp1, tmp2);
+
+                tmp2.crossVectors(omegaNormalized, currentF.t);
+                newT.addScaledVector(tmp2, sin)
 
                 // U
-                let part1U = omegaNormalized.clone().multiplyScalar(dotProductU);
-                let part2U = currentF.u.clone().sub(part1U).multiplyScalar(Math.cos(omegaNorme * elmt.l));
-                let part3U = omegaNormalized.clone().cross(currentF.u).multiplyScalar(Math.sin(omegaNorme * elmt.l));
 
-                let newU = part1U.clone().add(part2U).add(part3U);
+                tmp1.copy(omegaNormalized).multiplyScalar(currentF.u.dot(omegaNormalized));
+                tmp2.subVectors(currentF.u, tmp1).multiplyScalar(cos);
+                newU.addVectors(tmp1, tmp2);
+
+                tmp2.crossVectors(omegaNormalized, currentF.u);
+                newU.addScaledVector(tmp2, sin)
 
                 // V
-                let part1V = omegaNormalized.clone().multiplyScalar(dotProductV);
-                let part2V = currentF.v.clone().sub(part1V).multiplyScalar(Math.cos(omegaNorme * elmt.l));
-                let part3V = omegaNormalized.clone().cross(currentF.v).multiplyScalar(Math.sin(omegaNorme * elmt.l));
 
-                let newV = part1V.clone().add(part2V).add(part3V);
+                tmp1.copy(omegaNormalized).multiplyScalar(currentF.v.dot(omegaNormalized));
+                tmp2.subVectors(currentF.v, tmp1).multiplyScalar(cos);
+                newV.addVectors(tmp1, tmp2);
+
+                tmp2.crossVectors(omegaNormalized, currentF.v);
+                newV.addScaledVector(tmp2, sin)
 
                 // R
-                let tau = omega.dot(currentF.t);
-                let tmp = omega.clone().divideScalar(omegaNorme * omegaNorme).multiplyScalar(tau);
 
-                let part1R = currentP.clone().add(tmp.clone().multiplyScalar(elmt.l));
-                let part2R = currentF.t.clone().sub(tmp).multiplyScalar(Math.sin(omegaNorme * elmt.l) / omegaNorme);
-                let part3R = omegaNormalized.clone().cross(currentF.t).multiplyScalar((1 - Math.cos(omegaNorme * elmt.l)) / omegaNorme);
+                tmp1.copy(omegaNormalized).multiplyScalar(currentF.t.dot(omegaNormalized));
+                R.copy(currentP);
+                R.addScaledVector(tmp1, elmt.l);
+                tmp2.subVectors(currentF.t, tmp1);
+                R.addScaledVector(tmp2, sin / omegaNorme);
+                tmp2.crossVectors(omegaNormalized, currentF.t);
+                R.addScaledVector(tmp2, (1 - cos) / omegaNorme);
 
-                R = part1R.clone().add(part2R).add(part3R);
-                currentF.t = newT;
-                currentF.u = newU;
-                currentF.v = newV;
+                currentF.t.copy(newT);
+                currentF.u.copy(newU);
+                currentF.v.copy(newV);
             }
-            currentP = R;
+            currentP.copy(R);
             this.points.push(R.clone());
         }
 
@@ -133,28 +165,23 @@ export class Hair {
     }
 
     updatePhysics(F, t, k, c) {
-        const alpha = 0.02;
         let hairEnd = this.points[this.points.length - 1];
 
-        let vec = new THREE.Vector3();
-        let qi = new THREE.Vector3();
-        let qi2 = new THREE.Vector3();
-        let qi2_1 = new THREE.Vector3();
-
         for (let i = 0; i < this.elements.length; i++) {
-            vec = hairEnd.clone().sub(this.points[i].clone());
-            vec = vec.cross(F.clone());
+            vec.subVectors(hairEnd, this.points[i]);
+            vec.cross(F);
 
-            qi = new THREE.Vector3(vec.clone().dot(this.frames[i].t.clone()), vec.clone().dot(this.frames[i].u.clone()), vec.clone().dot(this.frames[i].v.clone()));
-            qi2 = this.elements[i].q.clone().sub(this.elements[i].q0.clone());
-            qi2 = qi2.clone().multiplyScalar(-k);
-            qi2_1 = this.elements[i].vitDef.clone().multiplyScalar(-c)
-            qi2_1 = qi2_1.clone().add(qi.clone().multiplyScalar(alpha));
-            qi2 = qi2.clone().add(qi2_1);
+            qi.x = vec.dot(this.frames[i].t);
+            qi.y = vec.dot(this.frames[i].u);
+            qi.z = vec.dot(this.frames[i].v);
 
-            this.elements[i].vitDef = this.elements[i].vitDef.clone().add(qi2.clone().multiplyScalar(t));
-            this.elements[i].q = this.elements[i].q.clone().add(this.elements[i].vitDef.clone().multiplyScalar(t));
-            
+            qi2.subVectors(this.elements[i].q, this.elements[i].q0);
+            qi2.multiplyScalar(-k);
+            qi2.addScaledVector(this.elements[i].vitDef, -c);
+            qi2.addScaledVector(qi, alpha);
+
+            this.elements[i].vitDef.addScaledVector(qi2, t);
+            this.elements[i].q.addScaledVector(this.elements[i].vitDef, t);
         }
     }
 
