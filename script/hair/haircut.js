@@ -3,10 +3,19 @@ import { Hair } from './hair.js'
 
 export class Haircut {
 
-    constructor(hairNumber) {
+    constructor(hairNumber, nbElements) {
         this.hairNumber = hairNumber;
 
         this.hairs = [];
+
+        this.mesh = new THREE.Mesh();
+        this.positions;
+        this.indices;
+        this.geometry = new THREE.BufferGeometry();
+        this.material = new THREE.LineBasicMaterial({
+            color: 0xFFFF00,
+            linewidth: 1
+        });
     }
 
     init() {
@@ -24,6 +33,15 @@ export class Haircut {
                 this.hairs[hairID].addElement(0.3, qBase.x, qBase.y, qBase.z);
             }
         }
+
+        let nbVertices = 0;
+
+        for (let hairID = 0; hairID < this.hairNumber; hairID++) {
+            nbVertices += this.hairs[hairID].getNbPoints();
+        }
+
+        this.positions = new Float32Array(nbVertices);
+        this.indices = new Float32Array(nbVertices / 2);
     }
 
     addTo(scene) {

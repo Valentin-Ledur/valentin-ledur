@@ -3,8 +3,8 @@ import { Haircut } from '../hair/haircut.js'
 
 export class Head {
 
-    constructor(position, hairNumber) {
-        this.haircut = new Haircut(hairNumber);
+    constructor(position, hairNumber, nbElements) {
+        this.haircut = new Haircut(hairNumber, nbElements);
         this.haircut.init();
 
         const geometry = new THREE.SphereGeometry(5, 16, 16);

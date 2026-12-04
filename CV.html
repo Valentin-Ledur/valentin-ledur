@@ -97,19 +97,22 @@
             </div>
             <div class="cv-left-block">
                 <h2>Langages de programmation</h2>
-                <p>Java</p>
-                <p>C/C++</p>
+                <p>C++</p>
+                <p>C</p>
                 <p>Python</p>
+                <p>Java</p>
                 <p>JavaScript</p>
             </div>
             <div class="cv-left-block">
                 <div style="display: flex; flex-direction: row; justify-content: space-between;">
                     <div>
                         <h2>API</h2>
-                        <p>JavaFX</p>
-                        <p>OpenGL/GLSL</p>
-                        <p>SDL2/SDL3</p>
+                        <p>OpenGL 4.5/GLSL</p>
                         <p>WebGPU</p>
+                        <p>OpenMP</p>
+                        <p>SDL2/SDL3</p>
+                        <p>GLM</p>
+                        <p>ImGui</p>
                     </div>
                     <div>
                         <h2>Logiciels</h2>
@@ -132,13 +135,13 @@
         <div class="cv-right">
             <div class="cv-right-block text-center">
                 <h1 class="cv-name">Valentin Ledur</h1>
-                <h1 class="cv-title">Stage Logiciel : Développement d'un outil de modélisation 3D</h1>
+                <h1 class="cv-title">Stage : Conception et développement d'un moteur de visualisation 3D modulaire pour
+                    la navigation robotique</h1>
                 <h3>Stage de 6 mois à partir de février 2027</h3>
                 <div class="cv-motivation"> Étudiant en dernière année de Master ISICG (Informatique, Synthèse d'Image
-                    et Conception Graphique), je recherche un stage de fin d'études de 6 mois en développement logiciel
-                    et modélisation 2D/3D. Doté d'une solide base en informatique graphique et conception orientée
-                    objet, je souhaite mettre en pratique mes compétences en Java, C++ et intégration d'API graphiques
-                    au sein de votre équipe.
+                    et Conception Graphique), je recherche un stage de fin d'études de 6 mois en rendu 3D temps réel.
+                    Passionné par le fonctionnement interne des moteurs graphiques, je souhaite mettre en pratique et
+                    approfondir mes compétences en C++ et OpenGL au sein de votre équipe.
                 </div>
             </div>
             <div class="cv-right-block">
@@ -169,24 +172,27 @@
                                 href="https://valentin-ledur.github.io/valentin-ledur/moteur3dopengl.html"
                                 target="_blank">Moteur OpenGL</a>
                         </h3>
-                        <p>Moteur de rendu temps réel en C++ (OpenGL, GLSL, GLM, SDL2, Assimp) sur la scène Sponza :
+                        <p>Moteur de rendu temps réel en C++ (OpenGL 4.5, GLSL, GLM, SDL2, Assimp) sur la scène Sponza :
                             pipeline en Deferred Shading (FBO, éclairage Blinn-Phong, SSAO pour les ombres de contact),
                             gestion de textures multiples (normal map, diffuse, spéculaire) et interface ImGui pour le
                             paramétrage en temps réel.</p>
                     </div>
                     <div class="timeline-item">
                         <h3><img src="img/lien.webp" alt="lien" class="item-icon"><a class="link-no-display"
-                                href="https://valentin-ledur.github.io/valentin-ledur/raytracer.html"
-                                target="_blank">Raytracer CPU</a></h3>
-                        <p>Raytracer CPU en C++ avec structures accélératrices AABB, BVH et prise en charge de
-                            multiples
-                            matériaux : opaque, plastique, métallique, transparent, miroir et PBR.</p>
+                                href="https://valentin-ledur.github.io/valentin-ledur/webgpu.html"
+                                target="_blank">Moteur WebGPU</a></h3>
+                        <p>Projet d'exploration de l'API WebGPU en JavaScript avec l'implémentation d'un pipeline de
+                            rendu et une caméra 3D interactive permettant de se déplacer autour d'un modèle issu d'un fichier
+                            OBJ et de sa texture.</p>
                     </div>
                     <div class="timeline-item">
-                        <h3> Application de traitement d'images en Java/JavaFX</h3>
-                        <p> Application avec interface graphique (IHM) réalisée en Java/JavaFX, permettant de modifier
-                            des images, les tourner, les
-                            redimensionner et appliquer des filtres : Sobel, sépia, noir et blanc.</p>
+                        <h3><img src="img/lien.webp" alt="lien" class="item-icon"><a class="link-no-display"
+                                href="https://valentin-ledur.github.io/valentin-ledur/raytracer.html"
+                                target="_blank">Raytracer CPU</a></h3>
+                        <p>Raytracer CPU en C++ optimisé par multithreading (OpenMP) avec structures accélératrices
+                            AABB, BVH et prise en charge de
+                            multiples
+                            matériaux : opaque, plastique, métallique, transparent, miroir et PBR.</p>
                     </div>
                 </div>
             </div>

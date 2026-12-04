@@ -45,7 +45,7 @@ gui.add(obj, 'cheveux', 1, 1000);
 
 /* -------------------------- test cheveux -------------------------- */
 
-let head = new Head(0, obj.cheveux);
+let head = new Head(0, 10, 50);
 const headGroup = new THREE.Group();
 head.addToGroup(headGroup);
 scene.add(headGroup);

@@ -39,12 +39,6 @@ export class Hair {
             v0: new THREE.Vector3(0, 0, 1)
         };
 
-        this.geometry = new THREE.BufferGeometry();
-        this.material = new THREE.LineBasicMaterial({
-            color: 0xFFFF00,
-            linewidth: 1
-        });
-
         this.points = [];
         this.frames = [];
     }
@@ -74,7 +68,7 @@ export class Hair {
         })
     }
 
-    update() {
+    update(vertices, vertexOffset) {
         this.points = [];
         this.frames = [];
 
@@ -85,9 +79,16 @@ export class Hair {
             v: this.F0.v0.clone()
         }
 
+        let k = 0;
+
         this.points.push(currentP.clone());
+        vertices[(vertexOffset + k) * 3] = currentP.x;
+        vertices[(vertexOffset + k) * 3] = currentP.y;
+        vertices[(vertexOffset + k) * 3] = currentP.z;
+
 
         for (const elmt of this.elements) {
+            k++;
             this.frames.push({
                 t: currentF.t.clone(),
                 u: currentF.u.clone(),
@@ -159,9 +160,12 @@ export class Hair {
             }
             currentP.copy(R);
             this.points.push(R.clone());
+            vertices[(vertexOffset + k) * 3] = R.x;
+            vertices[(vertexOffset + k) * 3] = R.y;
+            vertices[(vertexOffset + k) * 3] = currentP.z;
         }
 
-        this.geometry.setFromPoints(this.points);
+        return vertexOffset + k + 1;
     }
 
     updatePhysics(F, t, k, c) {
@@ -191,5 +195,9 @@ export class Hair {
         const hairMesh = new THREE.Line(this.geometry, this.material);
 
         return hairMesh;
+    }
+
+    getNbPoints() {
+        return this.points.length;
     }
 }
